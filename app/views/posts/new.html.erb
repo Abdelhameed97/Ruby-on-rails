@@ -1,0 +1,24 @@
+<% content_for :title, "New post" %>
+
+<h1>New post</h1>
+
+<%= render "form", post: @post %>
+
+<br>
+
+<div>
+  <%= link_to "Back to posts", posts_path %>
+</div>
+
+
+<%= image_tag("download.jpg", alt: "My Logo", size: "100x100") %>
+
+
+<%= form_with(url: "/login", method: :post, local:true) do |form| %>
+  <%= form.label :name %>
+  <%= form.text_field :name %>
+
+  <%= form.submit "Save" %>
+<% end %>
+
+<%= time_ago_in_words(@post.created_at) %> ago

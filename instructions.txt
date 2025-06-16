@@ -1,0 +1,89 @@
+1. install ruby windows
+Download https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.4.4-2/rubyinstaller-devkit-3.4.4-2-x64.exe
+Run the installer
+enable MSYS2 + development tools  →  Open CMD after installation and run ridk install
+enter 1 and leave to install
+then enter 2 and leave to install
+then enter 3 and leave to install
+close the terminal open CMD again and enter → ridk enable
+then enter → gem install bundler
+verify → ruby -v
+gem install rails
+verify → rails -v
+
+install ruby ubuntu:
+sudo apt update
+sudo apt install curl gpg build-essential
+\curl -sSL https://get.rvm.io | bash -s stable
+source ~/.rvm/scripts/rvm
+rvm install ruby
+rvm use ruby --default
+gem install rails
+
+2. install rails => gem install rails
+3. rails new project_name -d postgresql
+4. include credentials username, password => config/database.yml
+5. create new databases (development, test, production) => bin/rails db:create
+6. run server => bin/rails server
+7. Magic Generator scaffolding => bin/rails generate scaffold Post title:string content:text
+8. Database Migration => bin/rails db:migrate
+9. Destroy Scaffold => bin/rails destroy scaffold Post
+10. Routes
+Manual Routing
+get "/posts", to: "posts#edit"
+post "/login", to: "posts#login"
+
+RESTful Routing
+resources :posts
+replaces all the following routes
+get => users
+get =>  users/:id
+get => users/new (form)
+post => users
+get => users/:id/edit (form)
+patch/put => users/:id
+delete => users/:id
+
+11. Controllers 
+Methods to handle routes (Route Handlers) + Business Logic
+
+14. ERB
+<%    %> Run Ruby Code (without outputs)
+<%=   %> Run Ruby Code and outputs the result
+
+View Helpers
+link_to => Generate <a></a>
+root_path => path of /
+post_path(post) => /posts/5
+image_tag => output an <img>
+
+time_ago_in_words => show time like "5 minutes ago"
+include ActionView::Helpers::DataHelper
+<%= number_to_currency(123456.789) %>
+
+
+number_to_currency => Format numbers as $1,000.00
+
+form_with => Generate HTML forms
+local: true => Uses regular HTML form, not AJAX
+<%= form_with(url: "/login", method: :post, local:true) do |form| %>
+  <%= form.label :name %>
+  <%= form.text_field :name %>
+
+  <%= form.submit "Save" %>
+<% end %>
+
+
+
+
+Next:
+Strong Parameters (Revisited)
+Models and ActiveRecord ORM in Rails
+Model Associations (has_many, belongs_to) and Displaying Relationships in Views
+Building Manual CRUD in Rails (No Scaffold)
+Flash Messages + Redirects + User Feedback in Rails
+Building a JSON API in Rails
+API Authentication in Rails with Devise + JWT
+Authorization in Rails APIs — Ensure Users Can Only Access Their Own Resources
+Filtering, Searching, and Pagination in Rails APIs
+Enabling CORS in Rails APIs
